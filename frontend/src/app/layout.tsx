@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "PraanaSakhi | Your Personal Health Companion",
-  description: "An AI-powered personal healthcare companion."
+  description: "An AI-powered personal healthcare companion.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -20,3 +20,12 @@ def readiness():
         "service": "praanasakhi-api",
         "database": "Connected" if database_status == "connected" else "Unavailable",
     }
+router = APIRouter(tags=["Health"])
+
+
+@router.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "praanasakhi-api",
+    }

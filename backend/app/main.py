@@ -1,26 +1,28 @@
+
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.health import router as health_router
+from app.api.v1.auth import router as auth_router
+from app.api.v1.patients import router as patients_router
+from app.api.v1.allergies import router as allergies_router
+from app.api.v1.medical_history import router as medical_history_router
 
 app = FastAPI(
     title="PraanaSakhi API",
-    description="Backend foundation for the PraanaSakhi health companion.",
-    version="0.1.0",
+    description="AI-powered personal healthcare companion API",
+    version="1.0.0",
 )
 
-# The frontend uses a same-origin Next.js rewrite in this scaffold.
-# CORS is configured for local development and can be restricted later.
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app.include_router(health_router)
+app.include_router(auth_router, prefix="/api/v1")
+app.include_router(patients_router, prefix="/api/v1")
+app.include_router(allergies_router, prefix="/api/v1")
+app.include_router(medical_history_router, prefix="/api/v1")
 
-@app.get("/health", tags=["system"])
-def liveness():
-    return {"status": "ok", "service": "praanasakhi-api"}
 
-app.include_router(health_router, prefix="/api/v1")
+@app.get("/")
+def root():
+    return {
+        "message": "Welcome to PraanaSakhi API",
+        "status": "running",
+    }
